@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 """
+对 train.py 的结果进行可视化
 Script to play a checkpoint of an RL agent from skrl.
 
 Visit the skrl documentation (https://skrl.readthedocs.io) to see the examples structured in
@@ -14,8 +15,11 @@ a more user-friendly way.
 
 import argparse
 import sys
-
 from isaaclab.app import AppLauncher
+
+# 这个文件的路径记得改
+source_path = "/home/chen/code/handrl/handrl_grasp/source/handrl"
+sys.path.append(source_path)
 
 # add argparse arguments
 parser = argparse.ArgumentParser(description="Play a checkpoint of an RL agent from skrl.")

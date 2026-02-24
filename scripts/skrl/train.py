@@ -14,8 +14,11 @@ a more user-friendly way.
 
 import argparse
 import sys
-
 from isaaclab.app import AppLauncher
+
+# 找到总文件夹的位置
+source_path = "/home/chen/code/handrl/handrl_grasp/source/handrl"
+sys.path.append(source_path)
 
 # add argparse arguments
 parser = argparse.ArgumentParser(description="Train an RL agent with skrl.")
@@ -47,6 +50,7 @@ parser.add_argument(
     choices=["torch", "jax", "jax-numpy"],
     help="The ML framework used for training the skrl agent.",
 )
+# 默认用的 RL 算法是 PPO，把所有手指都视为一个 Agent
 parser.add_argument(
     "--algorithm",
     type=str,
@@ -66,7 +70,7 @@ if args_cli.video:
 # clear out sys.argv for Hydra
 sys.argv = [sys.argv[0]] + hydra_args
 
-# launch omniverse app
+# 启动 issac sim
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 
@@ -111,6 +115,7 @@ from isaaclab_rl.skrl import SkrlVecEnvWrapper
 import isaaclab_tasks  # noqa: F401
 from isaaclab_tasks.utils.hydra import hydra_task_config
 
+# 导入 tasks 文件夹里面的 init 文件：视频里面的路径是handrl_grasp\source\handrl\handrl\tasks\direct\handrl\__init__.py
 import handrl.tasks  # noqa: F401
 
 # config shortcuts
@@ -182,7 +187,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             "IO descriptors are only supported for manager based RL environments. No IO descriptors will be exported."
         )
 
-    # create isaac environment
+    # 找到 __init__.py 中 registered 的 entry_point 里面的环境 handrl_env.py 里面的环境并实例化
     env = gym.make(args_cli.task, cfg=env_cfg, render_mode="rgb_array" if args_cli.video else None)
 
     # convert to single-agent instance if required by the RL algorithm
@@ -201,6 +206,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         print_dict(video_kwargs, nesting=4)
         env = gym.wrappers.RecordVideo(env, **video_kwargs)
 
+    # 下面是环境包装和训练循环
     # wrap around environment for skrl
     env = SkrlVecEnvWrapper(env, ml_framework=args_cli.ml_framework)  # same as: `wrap_env(env, wrapper="auto")`
 

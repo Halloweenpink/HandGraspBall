@@ -13,8 +13,8 @@ from . import agents
 
 
 gym.register(
-    id="Template-Handrl-Direct-v0",
-    entry_point=f"{__name__}.handrl_env:HandrlEnv",
+    id="handgrasp",  # 把项目注册到这个 id 名下
+    entry_point=f"{__name__}.handrl_env:HandrlEnv",  # 可以导入 handrl_env.py 文件里面的 HandrlEnv 类
     disable_env_checker=True,
     kwargs={
         "env_cfg_entry_point": f"{__name__}.handrl_env_cfg:HandrlEnvCfg",
